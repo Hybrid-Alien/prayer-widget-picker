@@ -1,13 +1,12 @@
-# Prayer widget picker — ٢٠٠ شكل لويدجت الصلاة
+# 200 suggestions — prayer widget
 
-A single static page, right-to-left Arabic, no login, no app: 200 tappable options for the
-prayer widget design. Each option is a live preview of the same widget (next prayer +
-remaining time, the five prayer times, Ramadan countdown) in a different Arabic font and
-colour/spacing variant.
+A static, right-to-left Arabic page with 200 numbered, tappable written suggestions for a
+prayer widget, grouped into nine sections (prayer times, Ramadan and occasions, your day,
+adhkar, adhan and alerts, interaction, layout and density, colour and type, widget behaviour).
 
-- `index.html` — the picker (all fonts are self-hosted under `fonts/`, so every card renders
-  its own typeface on any device)
-- `options.md` — the option id → font · variant map (001–200)
+Tap the ones you like, then "انسخ اختياراتي" copies the picked ids with their text.
 
-Options are numbered by font, ten per font: `001–010` Amiri, `011–020` Cairo, … `191–200` Alexandria.
-Open `index.html#selftest` for the built-in self-check (option count, font load status, picks text).
+- `index.html` — the page
+- `suggestions.md` — the full id → suggestion list
+
+Open `index.html#selftest` for the built-in self-check.
