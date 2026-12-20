@@ -130,6 +130,22 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
   var sheet = document.getElementById('sheet');
   var outEl = document.getElementById('out');
   var toast = document.getElementById('toast');
+  var FORM_ID='1FAIpQLSfYyB_p7zLKo8qqEIVhDNUb-ztImaMUQxam4LbQfIC29iqqwQ';
+  var ENTRY='entry.1703356323';
+  var EP='https://docs.google.com/forms/d/e/'+FORM_ID+'/formResponse';
+  var CLIENT='w-'+Math.random().toString(36).slice(2,7);
+  function post(p){
+    var b=ENTRY+'='+encodeURIComponent(p);
+    if(navigator.sendBeacon){try{if(navigator.sendBeacon(EP,new Blob([b],{type:'application/x-www-form-urlencoded'})))return Promise.resolve(1);}catch(e){}}
+    return fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:b,keepalive:true});
+  }
+  function autoSnap(){var ids=Array.from(sel).sort();post(CLIENT+'|snap|'+ids.length+'|'+ids.join(','));}
+  function autoPick(id,on){
+    var el=document.querySelector('.item[data-id="'+id+'"] .tx');
+    var t=(el?el.textContent:'').replace(/[\r\n]+/g,' ').replace(/\|/g,'/');
+    post(CLIENT+'|'+(on?'tap':'untap')+'|'+id+'|'+t);
+    clearTimeout(window.__s);window.__s=setTimeout(autoSnap,1500);
+  }
 
   function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function refresh(){
@@ -140,9 +156,11 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
   }
   function toggle(el){
     var id = el.getAttribute('data-id');
-    if (sel.has(id)) { sel.delete(id); el.setAttribute('aria-pressed','false'); }
-    else { sel.add(id); el.setAttribute('aria-pressed','true'); }
+    var on = !sel.has(id);
+    if (on) { sel.add(id); el.setAttribute('aria-pressed','true'); }
+    else { sel.delete(id); el.setAttribute('aria-pressed','false'); }
     refresh();
+    autoPick(id, on);
   }
   function picksText(){
     var ids = Array.from(sel).sort();
@@ -208,6 +226,7 @@ pre#st{white-space:pre-wrap;font-size:12px;background:#000;color:#0f0;padding:12
     sel.clear();
     items.forEach(function(el){ el.setAttribute('aria-pressed','false'); });
     refresh();
+    post(CLIENT+'|clear|0|');
   });
   document.getElementById('close').addEventListener('click', function(){ sheet.classList.remove('open'); });
   sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.classList.remove('open'); });
